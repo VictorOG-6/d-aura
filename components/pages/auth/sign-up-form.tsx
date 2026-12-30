@@ -1,0 +1,139 @@
+"use client";
+
+import { AuthField } from "@/components/pages/auth/auth-field";
+import { AuthShell } from "@/components/pages/auth/auth-shell";
+import { useSignUp } from "@/hooks/auth/use-sign-up";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2 } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+
+const signUpSchema = z
+  .object({
+    name: z.string().min(2, "Name must be at least 2 characters"),
+    email: z.string().email("Enter a valid email address"),
+    password: z
+      .string()
+      .min(8, "Use at least 8 characters")
+      .regex(/[A-Za-z]/, "Include at least one letter")
+      .regex(/[0-9]/, "Include at least one number"),
+    confirmPassword: z.string().min(1, "Confirm your password"),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+type SignUpFormValues = z.infer<typeof signUpSchema>;
+
+export function SignUpForm() {
+  const router = useRouter();
+  const { mutate: signUp, isPending } = useSignUp();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SignUpFormValues>({
+    resolver: zodResolver(signUpSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
+
+  const onSubmit = handleSubmit(({ name, email, password }) => {
+    signUp(
+      { name, email, password },
+      {
+        onSuccess: () => {
+          router.push("/");
+          router.refresh();
+        },
+      },
+    );
+  });
+
+  return (
+    <AuthShell
+      title="Create account"
+      subtitle="Join D'aura — track orders, checkout faster, and manage your studio."
+      footer={
+        <>
+          Already have an account?{" "}
+          <Link
+            href="/sign-in"
+            className="font-medium text-daura-burgundy underline-offset-2 hover:underline"
+          >
+            Sign in
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={onSubmit} className="flex max-w-md flex-col gap-6">
+        <AuthField
+          label="Full name"
+          autoComplete="name"
+          error={errors.name?.message}
+          {...register("name")}
+        />
+        <AuthField
+          label="Email"
+          type="email"
+          autoComplete="email"
+          error={errors.email?.message}
+          {...register("email")}
+        />
+        <AuthField
+          label="Password"
+          type="password"
+          autoComplete="new-password"
+          error={errors.password?.message}
+          {...register("password")}
+        />
+        <AuthField
+          label="Confirm password"
+          type="password"
+          autoComplete="new-password"
+          error={errors.confirmPassword?.message}
+          {...register("confirmPassword")}
+        />
+        <p className="text-xs leading-relaxed text-daura-muted">
+          By creating an account you agree to our{" "}
+          <Link
+            href="/terms-and-condition"
+            className="text-daura-burgundy underline-offset-2 hover:underline"
+          >
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/privacy-policy"
+            className="text-daura-burgundy underline-offset-2 hover:underline"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
+        <button
+          type="submit"
+          disabled={isPending}
+          className="flex w-full items-center justify-center gap-2 bg-daura-burgundy py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isPending ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              Creating account…
+            </>
+          ) : (
+            "Create account"
+          )}
+        </button>
+      </form>
+    </AuthShell>
+  );
+}

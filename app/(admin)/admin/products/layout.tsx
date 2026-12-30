@@ -1,0 +1,9 @@
+export const instant = false;
+
+export default function AdminProductsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
+}
