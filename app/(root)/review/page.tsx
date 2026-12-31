@@ -7,6 +7,7 @@ import ReviewModal from "@/components/shared/review-modal";
 import { useUserContext } from "@/contexts/user/user-context";
 import useFetchEligibleProducts from "@/hooks/review/use-fetch-eligible-products";
 import Link from "next/link";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { Product } from "@/types";
 import { Button } from "@/components/ui/button";
 
@@ -140,15 +141,19 @@ const Review = () => {
         <div className="w-full h-1 bg-gray-50" />
       </section>
       <section className="max-w-7xl mx-auto px-0 md:px-5 py-5">
-        {eligibleProducts.map((product: Product) => (
+        {eligibleProducts.map((product: Product) => {
+          const productImage = resolveMediaUrl(product.image_url);
+          return (
           <div key={product.id}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <img
-                  src={product.image_url}
-                  alt={product.name}
-                  className="w-10 h-10 rounded-2xl object-cover"
-                />
+                {productImage ? (
+                  <img
+                    src={productImage}
+                    alt={product.name}
+                    className="w-10 h-10 rounded-2xl object-cover"
+                  />
+                ) : null}
                 <div className="flex flex-col gap-1">
                   <h3 className="text-sm font-medium">{product.name}</h3>
                   <p className="text-xs text-muted-foreground">
@@ -168,7 +173,8 @@ const Review = () => {
               <img src="/images/0star.png" alt="0 stars" />
             </div>
           </div>
-        ))}
+          );
+        })}
       </section>
 
       <ReviewModal

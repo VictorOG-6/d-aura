@@ -5,6 +5,7 @@ import React, { useEffect } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import z from "zod";
 import { useCreateReview } from "@/hooks/review/use-create-review";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { Product, ReviewCreate } from "@/types";
 import { toast } from "sonner";
 import { Loader2, Star, X } from "lucide-react";
@@ -76,6 +77,8 @@ const ReviewModal = ({ isOpen, onClose, product }: ReviewModalProps) => {
 
   if (!isOpen || !product) return null;
 
+  const productImage = resolveMediaUrl(product.image_url);
+
   return (
     <section className="fixed z-50 top-0 left-0 w-full h-full bg-[#32475C80] flex items-center justify-center px-4">
       <div className="w-full max-w-204 bg-white p-8 md:p-12 rounded-lg shadow-md">
@@ -94,11 +97,13 @@ const ReviewModal = ({ isOpen, onClose, product }: ReviewModalProps) => {
         </div>
 
         <div className="flex items-center gap-4 mb-6">
-          <img
-            src={product.image_url}
-            alt={product.name}
-            className="w-16 h-16 rounded-2xl object-cover"
-          />
+          {productImage ? (
+            <img
+              src={productImage}
+              alt={product.name}
+              className="w-16 h-16 rounded-2xl object-cover"
+            />
+          ) : null}
           <div className="flex flex-col gap-1">
             <h2 className="text-sm font-semibold text-gray-800">
               {product.name}

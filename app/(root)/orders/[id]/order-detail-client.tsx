@@ -5,6 +5,7 @@ import { useCancelOrder } from "@/hooks/order/use-cancel-order";
 import { useFetchOrder } from "@/hooks/order/use-fetch-all-order";
 import { useInitializePayment } from "@/hooks/payment/use-initialize-payment";
 import processError from "@/lib/error";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { redirectToPaymentCheckout } from "@/lib/payment-checkout";
 import { formatToNaira } from "@/lib/utils";
 import { AxiosError } from "axios";
@@ -199,10 +200,10 @@ export default function OrderDetailClient({ id }: { id: string }) {
                     key={item.id}
                     className="flex flex-col gap-4 rounded-xl border border-daura-border/80 p-4 sm:flex-row sm:items-center"
                   >
-                    {item.product?.image_url ? (
+                    {resolveMediaUrl(item.product?.image_url) ? (
                       <img
-                        src={item.product.image_url}
-                        alt={item.product.name}
+                        src={resolveMediaUrl(item.product?.image_url)}
+                        alt={item.product?.name ?? "Product"}
                         className="h-24 w-24 rounded-md object-cover"
                       />
                     ) : (

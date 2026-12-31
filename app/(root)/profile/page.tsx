@@ -8,6 +8,7 @@ import { useFetchOrders } from "@/hooks/order/use-fetch-order";
 import { OrderStatus, Product, Review } from "@/types";
 import useFetchEligibleProducts from "@/hooks/review/use-fetch-eligible-products";
 import useFetchReviews from "@/hooks/review/use-fetch-review";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { formatToNaira } from "@/lib/utils";
 import { Order } from "@/types";
 import { format } from "date-fns";
@@ -172,11 +173,13 @@ const Profile = () => {
                           className="flex items-center justify-between"
                         >
                           <div className="flex items-center gap-3">
-                            <img
-                              src={item.product.image_url}
-                              alt={item.product.name}
-                              className="h-10 object-cover"
-                            />
+                            {resolveMediaUrl(item.product.image_url) ? (
+                              <img
+                                src={resolveMediaUrl(item.product.image_url)}
+                                alt={item.product.name}
+                                className="h-10 object-cover"
+                              />
+                            ) : null}
                             <h4 className="text-base text-black">
                               {item.product.name}
                             </h4>
@@ -230,11 +233,13 @@ const Profile = () => {
                     <div className="flex flex-col gap-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <img
-                            src={review.product.image_url}
-                            alt={review.product.name}
-                            className="h-10 object-cover"
-                          />
+                          {resolveMediaUrl(review.product.image_url) ? (
+                            <img
+                              src={resolveMediaUrl(review.product.image_url)}
+                              alt={review.product.name}
+                              className="h-10 object-cover"
+                            />
+                          ) : null}
                           <div className="flex flex-col gap-1 md:gap-1.5">
                             <h4 className="text-base text-black">
                               {review.product.name}
@@ -291,11 +296,13 @@ const Profile = () => {
                     <div className="flex flex-col gap-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <img
-                            src={product.image_url}
-                            alt={product.name}
-                            className="h-10 object-cover"
-                          />
+                          {resolveMediaUrl(product.image_url) ? (
+                            <img
+                              src={resolveMediaUrl(product.image_url)}
+                              alt={product.name}
+                              className="h-10 object-cover"
+                            />
+                          ) : null}
 
                           <h4 className="text-base text-black">
                             {product.name}
