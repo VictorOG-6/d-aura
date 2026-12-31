@@ -10,10 +10,45 @@ import useFetchProducts from "@/hooks/product/use-fetch-products";
 import { resolveMediaUrl } from "@/lib/media-url";
 import { formatToNaira } from "@/lib/utils";
 import { Product } from "@/types";
-import { Heart } from "lucide-react";
+import { useProductSlider } from "@/hooks/use-product-slider";
+import { cn } from "@/lib/utils";
+import { ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+
+const SLIDER_ARROW_BASE =
+  "flex size-9 items-center justify-center rounded-full border border-daura-border text-daura-burgundy transition-[color,opacity,filter] md:size-10";
+
+function SliderArrow({
+  direction,
+  disabled,
+  onClick,
+}: {
+  direction: "left" | "right";
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  const Icon = direction === "left" ? ChevronLeft : ChevronRight;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={
+        direction === "left" ? "Previous featured piece" : "Next featured piece"
+      }
+      className={cn(
+        SLIDER_ARROW_BASE,
+        "enabled:hover:border-daura-burgundy enabled:hover:bg-daura-burgundy/5",
+        disabled &&
+          "cursor-not-allowed border-daura-border/60 text-daura-muted opacity-45 blur-[0.4px]",
+      )}
+    >
+      <Icon className="size-5 md:size-6" strokeWidth={1.5} />
+    </button>
+  );
+}
 
 const fallbackFeatured: Pick<
   Product,
@@ -76,10 +111,10 @@ function FeaturedCard({
   };
 
   return (
-    <article className="flex h-85 w-130 shrink-0 items-stretch bg-[#F8EBE0] shadow-md">
+    <article className="flex h-85 w-[calc(100vw-2rem)] max-w-130 shrink-0 snap-start items-stretch bg-[#F8EBE0] shadow-md sm:w-115 md:w-130">
       <Link
         href={`/products/${product.id}`}
-        className="relative h-full w-70 shrink-0 overflow-hidden"
+        className="relative h-full w-[42%] min-w-24 shrink-0 overflow-hidden sm:w-50 md:w-70"
       >
         {imageSrc ? (
           <img
@@ -156,13 +191,40 @@ export function FeaturedPiecesSection() {
       }))
     : fallbackFeatured;
 
+  const {
+    scrollRef,
+    canScrollLeft,
+    canScrollRight,
+    scrollProducts,
+    scrollContainerProps,
+  } = useProductSlider(items.length);
+
   return (
     <section className="bg-daura-cream py-14 md:py-20">
       <div className="mx-auto max-w-[1400px] px-4 md:px-8">
-        <SectionHeading className="mb-10 md:mb-14">
-          Featured Pieces
-        </SectionHeading>
-        <div className="flex items-stretch justify-start gap-6 overflow-x-auto md:gap-8">
+        <div className="relative mb-8 pt-1 md:mb-12 md:pt-0">
+          <SectionHeading className="mb-0 px-10 sm:px-16 md:px-20">
+            Featured Pieces
+          </SectionHeading>
+          <div className="absolute top-0 right-0 flex items-center gap-2 md:gap-2.5">
+            <SliderArrow
+              direction="left"
+              disabled={!canScrollLeft}
+              onClick={() => scrollProducts(-1)}
+            />
+            <SliderArrow
+              direction="right"
+              disabled={!canScrollRight}
+              onClick={() => scrollProducts(1)}
+            />
+          </div>
+        </div>
+        <div
+          ref={scrollRef}
+          {...scrollContainerProps}
+          className="-mx-4 flex cursor-grab touch-pan-x items-stretch gap-4 overflow-x-auto px-4 pb-2 active:cursor-grabbing sm:gap-6 md:mx-0 md:gap-8 md:px-0 md:pb-0 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {items.map((product, index) => (
             <FeaturedCard
               key={product.id}
