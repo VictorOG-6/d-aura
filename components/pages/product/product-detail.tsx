@@ -9,6 +9,7 @@ import { useCart } from "@/contexts/cart/cart-context";
 import useFetchProducts, {
   useFetchProduct,
 } from "@/hooks/product/use-fetch-products";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { formatToNaira } from "@/lib/utils";
 import { Product } from "@/types";
 import { useEffect, useState } from "react";
@@ -33,7 +34,7 @@ export function ProductDetail({ productId }: { productId: string }) {
     .filter((p) => p.id !== productId)
     .slice(0, 4);
 
-  const imageSrc = product?.image_url || "/images/product-reference.png";
+  const imageSrc = resolveMediaUrl(product?.image_url);
 
   if (isLoading) {
     return (
@@ -73,11 +74,13 @@ export function ProductDetail({ productId }: { productId: string }) {
       <section className="mx-auto max-w-[1200px] px-4 py-8 md:px-8 md:py-12">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="relative aspect-[3/4] overflow-hidden bg-[#ebe4dc]">
-            <img
-              src={imageSrc}
-              alt={product.name}
-              className="h-full w-full object-cover"
-            />
+            {imageSrc ? (
+              <img
+                src={imageSrc}
+                alt={product.name}
+                className="h-full w-full object-cover"
+              />
+            ) : null}
           </div>
 
           <div>

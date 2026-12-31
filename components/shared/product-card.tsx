@@ -1,3 +1,4 @@
+import { resolveMediaUrl } from "@/lib/media-url";
 import { formatToNaira } from "@/lib/utils";
 import { Product } from "@/types";
 import Link from "next/link";
@@ -18,7 +19,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
   const variants = product.variants ?? [];
   const selectedVariant =
     variants.find((variant) => variant.id === selectedVariantId) ?? variants[0];
-  const displayedImage = product.image_url;
+  const displayedImage = resolveMediaUrl(product.image_url);
 
   const handleAddToCart = () => {
     if (!product) return;
@@ -33,11 +34,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
         href={`/products/${product.id}`}
         className="relative block cursor-pointer"
       >
-        <img
-          src={displayedImage}
-          alt={product.name}
-          className="w-37.5 h-50 md:w-60 md:h-80 object-cover border border-gray-200"
-        />
+        {displayedImage ? (
+          <img
+            src={displayedImage}
+            alt={product.name}
+            className="w-37.5 h-50 md:w-60 md:h-80 object-cover border border-gray-200"
+          />
+        ) : null}
         {selectedVariant?.size && (
           <span className="absolute bottom-2 left-2 font-display text-xs text-primary text-shadow-xs">
             {selectedVariant.size}

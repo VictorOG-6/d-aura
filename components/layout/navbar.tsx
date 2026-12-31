@@ -138,11 +138,11 @@ export default function Navbar() {
 
             <Popover>
               <PopoverTrigger
-                className={cartTriggerClassName}
+                className={cn(cartTriggerClassName, "hidden lg:flex")}
                 aria-label={`Shopping bag, ${totalItems} items`}
               >
                 <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
-                <span className="hidden text-[11px] tracking-[0.12em] uppercase sm:inline">
+                <span className="text-[11px] tracking-[0.12em] uppercase">
                   Bag ({totalItems})
                 </span>
               </PopoverTrigger>
@@ -250,7 +250,7 @@ export default function Navbar() {
 
       {menuOpen && (
         <nav
-          className="border-b border-daura-border bg-daura-cream px-4 py-6 lg:hidden"
+          className="flex max-h-[calc(100dvh-5.5rem)] flex-col border-b border-daura-border bg-daura-cream px-4 py-6 lg:hidden"
           aria-label="Mobile"
         >
           <ul className="flex flex-col gap-4">
@@ -270,6 +270,18 @@ export default function Navbar() {
                 </li>
               );
             })}
+            <li>
+              <Link
+                href="/cart"
+                className={cn(
+                  "block text-sm tracking-[0.18em] text-daura-charcoal uppercase",
+                  isActivePath(pathname, "/cart") &&
+                    "font-semibold text-daura-burgundy",
+                )}
+              >
+                Cart
+              </Link>
+            </li>
             {canAccessAdmin && (
               <li>
                 <Link
@@ -285,68 +297,44 @@ export default function Navbar() {
                 </Link>
               </li>
             )}
-            <li className="border-t border-daura-border pt-4">
-              <p className="mb-3 text-xs tracking-[0.14em] text-daura-muted uppercase">
-                Your bag ({totalItems})
-              </p>
-              <div className="mb-4 max-h-64 overflow-y-auto">
-                <CartItems compact maxItems={5} />
-              </div>
-              <div className="mb-4 flex items-center justify-between text-sm">
-                <span className="text-daura-muted">Subtotal</span>
-                <span className="font-semibold text-daura-charcoal">
-                  {formatToNaira(totalPrice)}
-                </span>
-              </div>
-              <Link
-                href={user ? "/cart" : "/sign-in"}
-                className="flex w-full items-center justify-center rounded-sm bg-daura-burgundy px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-daura-burgundy-dark"
-              >
-                {user ? "View bag" : "Sign in to checkout"}
-              </Link>
-            </li>
-            <li className="border-t border-daura-border pt-4">
-              {user ? (
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-3">
-                    <UserAvatar
-                      name={user.name}
-                      seed={user.email}
-                      src={user.profile_image_url}
-                      className="h-10 w-10"
-                    />
-                    <div>
-                      <p className="text-sm font-medium text-daura-charcoal">
-                        {user.name.split(" ")[0]}
-                      </p>
-                      <p className="text-xs text-daura-muted">{user.email}</p>
-                    </div>
-                  </div>
-                  <Link
-                    href="/profile"
-                    className="block text-sm tracking-[0.18em] text-daura-charcoal uppercase"
-                  >
-                    My profile
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => logout()}
-                    className="flex items-center gap-2 text-sm text-red-600"
-                  >
-                    <LogOut size={14} />
-                    {isSigningOut ? "Signing out..." : "Sign out"}
-                  </button>
-                </div>
-              ) : (
-                <Link
-                  href="/sign-in"
-                  className="inline-flex rounded-sm bg-daura-burgundy px-4 py-2 text-sm font-medium text-white"
-                >
-                  Sign in
-                </Link>
-              )}
-            </li>
           </ul>
+
+          <div className="mt-auto flex flex-col items-center border-t border-daura-border pt-8 text-center">
+            {user ? (
+              <>
+                <UserAvatar
+                  name={user.name}
+                  seed={user.email}
+                  src={user.profile_image_url}
+                  className="h-14 w-14"
+                />
+                <p className="mt-3 text-sm font-medium text-daura-charcoal">
+                  {user.name}
+                </p>
+                <Link
+                  href="/profile"
+                  className="mt-4 block text-sm tracking-[0.18em] text-daura-charcoal uppercase transition-colors hover:text-daura-burgundy"
+                >
+                  My profile
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => logout()}
+                  className="mt-4 flex items-center justify-center gap-2 text-sm text-red-600 transition-colors hover:text-red-700"
+                >
+                  <LogOut size={14} />
+                  {isSigningOut ? "Signing out..." : "Sign out"}
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/sign-in"
+                className="inline-flex rounded-sm bg-daura-burgundy px-6 py-2.5 text-sm font-medium text-white"
+              >
+                Sign in
+              </Link>
+            )}
+          </div>
         </nav>
       )}
 

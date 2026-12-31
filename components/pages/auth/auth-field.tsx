@@ -18,7 +18,7 @@ export function AuthField({
   const fieldId = id ?? name;
 
   return (
-    <div>
+    <div className="w-full text-center lg:text-left">
       <label htmlFor={fieldId} className="text-sm text-daura-muted">
         {label}
       </label>
@@ -27,7 +27,7 @@ export function AuthField({
         name={name}
         aria-invalid={Boolean(error)}
         className={cn(
-          "mt-2 w-full border-0 border-b border-daura-border bg-transparent py-2.5 text-daura-charcoal outline-none transition-colors placeholder:text-daura-muted/70 focus:border-daura-burgundy",
+          "mt-2 w-full border-0 border-b border-daura-border bg-transparent py-2.5 text-center text-daura-charcoal outline-none transition-colors placeholder:text-daura-muted/70 focus:border-daura-burgundy lg:text-left",
           error && "border-red-400 focus:border-red-500",
           className,
         )}

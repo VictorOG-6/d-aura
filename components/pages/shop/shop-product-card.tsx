@@ -5,6 +5,7 @@ import {
   ProductSizeSelect,
 } from "@/components/shared/product-size-select";
 import { useCart } from "@/contexts/cart/cart-context";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { formatToNaira } from "@/lib/utils";
 import { Product } from "@/types";
 import { Heart } from "lucide-react";
@@ -14,7 +15,7 @@ import { toast } from "sonner";
 
 export function ShopProductCard({ product }: { product: Product }) {
   const { addItem, isMutating } = useCart();
-  const imageSrc = product.image_url || "/images/product-reference.png";
+  const imageSrc = resolveMediaUrl(product.image_url);
   const hasVariants = (product.variants?.length ?? 0) > 0;
   const [selectedVariantId, setSelectedVariantId] = useState(() =>
     getDefaultVariantId(product.variants),
@@ -37,11 +38,13 @@ export function ShopProductCard({ product }: { product: Product }) {
     <article className="flex flex-col">
       <div className="group relative aspect-[3/4] overflow-hidden rounded-lg bg-[#ebe4dc]">
         <Link href={`/products/${product.id}`} className="block h-full w-full">
-          <img
-            src={imageSrc}
-            alt={product.name}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-          />
+          {imageSrc ? (
+            <img
+              src={imageSrc}
+              alt={product.name}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+            />
+          ) : null}
         </Link>
         <button
           type="button"

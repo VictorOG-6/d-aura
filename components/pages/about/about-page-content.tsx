@@ -27,7 +27,7 @@ export function AboutPageContent() {
       </section>
 
       <section className="mx-auto flex max-w-[1400px] items-stretch gap-20 px-4 py-14 md:px-8 md:py-20">
-        <div className="bg-daura-burgundy w-100 shrink-0" />
+        <div className="lg:block hidden bg-daura-burgundy w-100 shrink-0" />
         <div className="max-w-[440px]">
           <p className="font-serif text-xl leading-relaxed text-daura-burgundy md:text-2xl">
             D&apos;aura began with a simple belief: clothing should feel as

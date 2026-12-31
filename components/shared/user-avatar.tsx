@@ -1,6 +1,7 @@
 "use client";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { cn, getAvatarColors, getInitials } from "@/lib/utils";
 
 interface UserAvatarProps {
@@ -23,10 +24,11 @@ const UserAvatar = ({
   const avatarSeed = seed || name;
   const { backgroundColor, color } = getAvatarColors(avatarSeed);
   const initials = getInitials(name);
+  const imageSrc = src ? resolveMediaUrl(src) : "";
 
   return (
     <Avatar size={size} className={className}>
-      {src ? <AvatarImage src={src} alt={name} /> : null}
+      {imageSrc ? <AvatarImage src={imageSrc} alt={name} /> : null}
       <AvatarFallback
         className={cn("font-semibold", fallbackClassName)}
         style={{ backgroundColor, color }}

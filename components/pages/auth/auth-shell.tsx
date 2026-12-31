@@ -37,16 +37,22 @@ export function AuthShell({
         </div> */}
       </aside>
 
-      <main className="flex flex-col justify-center px-4 py-12 sm:px-8 lg:px-14">
-        <div className="mb-10">
-          <Logo />
+      <main className="flex flex-col items-center justify-center px-4 py-12 text-center sm:px-8 lg:items-stretch lg:px-14 lg:text-left">
+        <div className="mb-10 w-full max-w-md lg:max-w-none">
+          <Logo className="mx-auto lg:mx-0" />
         </div>
-        <h1 className="font-serif text-3xl text-daura-burgundy md:text-4xl">
+        <h1 className="w-full max-w-md font-serif text-3xl text-daura-burgundy md:text-4xl lg:max-w-none">
           {title}
         </h1>
-        <p className="mt-2 text-sm text-daura-muted">{subtitle}</p>
-        <div className="mt-8">{children}</div>
-        <p className="mt-8 text-sm text-daura-muted">{footer}</p>
+        <p className="mt-2 w-full max-w-md text-sm text-daura-muted lg:max-w-none">
+          {subtitle}
+        </p>
+        <div className="mt-8 flex w-full max-w-md flex-col items-center lg:max-w-none lg:items-stretch">
+          {children}
+        </div>
+        <p className="mt-8 w-full max-w-md text-sm text-daura-muted lg:max-w-none">
+          {footer}
+        </p>
       </main>
     </div>
   );

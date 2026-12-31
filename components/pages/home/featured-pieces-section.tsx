@@ -7,6 +7,7 @@ import {
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useCart } from "@/contexts/cart/cart-context";
 import useFetchProducts from "@/hooks/product/use-fetch-products";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { formatToNaira } from "@/lib/utils";
 import { Product } from "@/types";
 import { Heart } from "lucide-react";
@@ -61,6 +62,8 @@ function FeaturedCard({
     setSelectedVariantId(getDefaultVariantId(fullProduct?.variants));
   }, [fullProduct?.id, fullProduct?.variants]);
 
+  const imageSrc = resolveMediaUrl(product.image_url);
+
   const handleAdd = () => {
     if (fullProduct) {
       if (hasVariants && !selectedVariantId) {
@@ -80,12 +83,13 @@ function FeaturedCard({
         href={`/products/${product.id}`}
         className="relative overflow-hidden w-70 h-85 cursor-pointer"
       >
-        <img
-          src={product.image_url}
-          alt={product.name}
-          className="object-cover absolute top-0 left-0 w-full h-full"
-          // sizes="(max-width: 640px) 100vw, 280px"
-        />
+        {imageSrc ? (
+          <img
+            src={imageSrc}
+            alt={product.name}
+            className="object-cover absolute top-0 left-0 w-full h-full"
+          />
+        ) : null}
       </Link>
       <div className="flex flex-col gap-6 md:gap-10 py-2 px-4">
         <div className="w-full flex justify-end">
@@ -147,7 +151,7 @@ export function FeaturedPiecesSection() {
         id: p.id,
         name: p.name,
         price: p.price,
-        image_url: p.image_url,
+        image_url: resolveMediaUrl(p.image_url),
         description: p.description,
       }))
     : fallbackFeatured;

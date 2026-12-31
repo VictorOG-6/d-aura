@@ -1,6 +1,7 @@
 "use client";
 
 import { LocalCartItem, useCart } from "@/contexts/cart/cart-context";
+import { resolveMediaUrl } from "@/lib/media-url";
 import { formatToNaira } from "@/lib/utils";
 import { Minus, Package, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -19,15 +20,16 @@ const CartItemRow = ({
 }) => {
   const { incrementItem, decrementItem, removeItem, isMutating } = useCart();
   const productHref = `/products/${item.product_id}`;
+  const imageSrc = resolveMediaUrl(item.product.image_url);
 
   return (
     <div
       className={`flex gap-3 border-b border-daura-border pb-4 last:border-0 ${compact ? "items-start" : "sm:items-center"}`}
     >
       <Link href={productHref} className="shrink-0">
-        {item.product.image_url ? (
+        {imageSrc ? (
           <img
-            src={item.product.image_url}
+            src={imageSrc}
             alt={item.product.name}
             className={`${compact ? "h-14 w-14" : "h-24 w-24"} rounded-md object-cover`}
           />

@@ -83,7 +83,7 @@ export function SignUpForm() {
         </>
       }
     >
-      <form onSubmit={onSubmit} className="flex max-w-md flex-col gap-6">
+      <form onSubmit={onSubmit} className="flex w-full flex-col gap-6">
         <AuthField
           label="Full name"
           autoComplete="name"
@@ -111,7 +111,7 @@ export function SignUpForm() {
           error={errors.confirmPassword?.message}
           {...register("confirmPassword")}
         />
-        <p className="text-xs leading-relaxed text-daura-muted">
+        <p className="text-center text-xs leading-relaxed text-daura-muted lg:text-left">
           By creating an account you agree to our{" "}
           <Link
             href="/terms-and-condition"
@@ -143,7 +143,7 @@ export function SignUpForm() {
           )}
         </button>
       </form>
-      <div className="flex max-w-md justify-center mt-4">
+      <div className="mt-4 flex w-full justify-center">
         <button
           type="button"
           onClick={signInWithGoogle}

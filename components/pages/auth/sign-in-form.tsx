@@ -67,7 +67,10 @@ export function SignInForm() {
         </>
       }
     >
-      <form onSubmit={onSubmit} className="flex max-w-md flex-col gap-6">
+      <form
+        onSubmit={onSubmit}
+        className="flex w-full flex-col gap-6"
+      >
         <AuthField
           label="Username"
           type="text"
@@ -103,7 +106,7 @@ export function SignInForm() {
           Continue as guest
         </Link>
       </form>
-      <div className="flex max-w-md justify-center mt-4">
+      <div className="mt-4 flex w-full justify-center">
         <button
           type="button"
           onClick={signInWithGoogle}
