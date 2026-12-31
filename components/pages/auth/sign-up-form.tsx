@@ -3,10 +3,13 @@
 import { AuthField } from "@/components/pages/auth/auth-field";
 import { AuthShell } from "@/components/pages/auth/auth-shell";
 import { useSignUp } from "@/hooks/auth/use-sign-up";
+import { API_URL } from "@/lib/constant";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
@@ -30,7 +33,13 @@ type SignUpFormValues = z.infer<typeof signUpSchema>;
 
 export function SignUpForm() {
   const router = useRouter();
-  const { mutate: signUp, isPending } = useSignUp();
+  const { mutate: signUp, isPending: isLoading } = useSignUp();
+  const [isGoogleAuthLoading, setIsGoogleAuthLoading] = useState(false);
+
+  const signInWithGoogle = () => {
+    setIsGoogleAuthLoading(true);
+    window.location.href = `${API_URL}/auth/google`;
+  };
 
   const {
     register,
@@ -121,10 +130,10 @@ export function SignUpForm() {
         </p>
         <button
           type="submit"
-          disabled={isPending}
+          disabled={isLoading}
           className="flex w-full items-center justify-center gap-2 bg-daura-burgundy py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isPending ? (
+          {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
               Creating account…
@@ -134,6 +143,22 @@ export function SignUpForm() {
           )}
         </button>
       </form>
+      <div className="flex max-w-md justify-center mt-4">
+        <button
+          type="button"
+          onClick={signInWithGoogle}
+          disabled={isGoogleAuthLoading || isLoading}
+          className="w-62.5 flex items-center justify-center gap-4 border border-[#333333] text-[#333333] text-sm py-3 cursor-pointer"
+        >
+          <Image
+            src="/images/google_logo.png"
+            alt="Google Logo"
+            width={16}
+            height={16}
+          />
+          {isGoogleAuthLoading ? "Signing in..." : "Sign in with Google"}
+        </button>
+      </div>
     </AuthShell>
   );
 }
