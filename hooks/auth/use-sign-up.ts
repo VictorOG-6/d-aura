@@ -21,10 +21,15 @@ export function useSignUp() {
 
   return useMutation({
     mutationFn: async (input: SignUpInput) => {
-      const { data } = await $http.post<AuthApiResponse>(
-        "/auth/register",
-        input,
-      );
+      await $http.post("/user", {
+        name: input.name,
+        email: input.email,
+        password: input.password,
+      });
+      const { data } = await $http.post<AuthApiResponse>("/auth/login", {
+        username: input.email,
+        password: input.password,
+      });
       return completeAuthSession(data);
     },
     onSuccess: () => {

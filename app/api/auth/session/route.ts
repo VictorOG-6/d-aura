@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { jwtDecode } from "jwt-decode";
 
+import { tokenMaxAgeSeconds } from "@/lib/auth-cookies";
+
 interface DecodedToken {
   exp: number;
   user_id: string;
@@ -33,7 +35,7 @@ export async function POST(request: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: accessDecoded.exp - Math.floor(Date.now() / 1000),
+      maxAge: tokenMaxAgeSeconds(accessDecoded.exp),
       path: "/",
     });
 
@@ -44,7 +46,7 @@ export async function POST(request: NextRequest) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: refreshDecoded.exp - Math.floor(Date.now() / 1000),
+      maxAge: tokenMaxAgeSeconds(refreshDecoded.exp),
       path: "/",
     });
 
