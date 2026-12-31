@@ -45,11 +45,9 @@ const fallbackFeatured: Pick<
 function FeaturedCard({
   product,
   fullProduct,
-  layoutReverse,
 }: {
   product: (typeof fallbackFeatured)[number];
   fullProduct?: Product;
-  layoutReverse?: boolean;
 }) {
   const { addItem, isMutating } = useCart();
   const isLive = Boolean(fullProduct);
@@ -78,20 +76,20 @@ function FeaturedCard({
   };
 
   return (
-    <article className="flex shadow-md w-130 bg-[#F8EBE0]">
+    <article className="flex h-85 w-130 shrink-0 items-stretch bg-[#F8EBE0] shadow-md">
       <Link
         href={`/products/${product.id}`}
-        className="relative overflow-hidden w-70 h-85 cursor-pointer"
+        className="relative h-full w-70 shrink-0 overflow-hidden"
       >
         {imageSrc ? (
           <img
             src={imageSrc}
             alt={product.name}
-            className="object-cover absolute top-0 left-0 w-full h-full"
+            className="absolute inset-0 h-full w-full object-cover"
           />
         ) : null}
       </Link>
-      <div className="flex flex-col gap-6 md:gap-10 py-2 px-4">
+      <div className="flex min-w-0 flex-1 flex-col py-2 px-4">
         <div className="w-full flex justify-end">
           <button
             type="button"
@@ -101,7 +99,7 @@ function FeaturedCard({
             <Heart className="h-5 w-5" strokeWidth={1.25} />
           </button>
         </div>
-        <div className="flex flex-col gap-4">
+        <div className="mt-4 flex flex-1 flex-col gap-4">
           <Link href={`/products/${product.id}`}>
             <h3 className="pr-8 font-serif text-lg text-daura-charcoal md:text-xl cursor-pointer">
               {product.name}
@@ -110,22 +108,24 @@ function FeaturedCard({
           <p className="font-serif text-lg text-black md:text-xl">
             {formatToNaira(product.price)}
           </p>
+          <div className="min-h-9">
+            {isLive && hasVariants ? (
+              <ProductSizeSelect
+                id={`featured-size-${product.id}`}
+                variants={fullProduct?.variants}
+                value={selectedVariantId}
+                onChange={setSelectedVariantId}
+                showLabel={false}
+                selectClassName="py-1.5 text-xs"
+              />
+            ) : null}
+          </div>
         </div>
-        {isLive && hasVariants ? (
-          <ProductSizeSelect
-            id={`featured-size-${product.id}`}
-            variants={fullProduct?.variants}
-            value={selectedVariantId}
-            onChange={setSelectedVariantId}
-            showLabel={false}
-            selectClassName="py-1.5 text-xs"
-          />
-        ) : null}
         <button
           type="button"
           disabled={isMutating}
           onClick={handleAdd}
-          className="mt-10 w-full border border-daura-burgundy py-2.5 text-[10px] font-medium tracking-[0.2em] text-daura-burgundy uppercase transition-colors hover:bg-daura-burgundy hover:text-white disabled:opacity-50 cursor-pointer"
+          className="mt-auto w-full border border-daura-burgundy py-2.5 text-[10px] font-medium tracking-[0.2em] text-daura-burgundy uppercase transition-colors hover:bg-daura-burgundy hover:text-white disabled:opacity-50 cursor-pointer"
         >
           Add to bag
         </button>
@@ -162,13 +162,12 @@ export function FeaturedPiecesSection() {
         <SectionHeading className="mb-10 md:mb-14">
           Featured Pieces
         </SectionHeading>
-        <div className="flex overflow-x-auto justify-start items-center gap-6 md:gap-8">
+        <div className="flex items-stretch justify-start gap-6 overflow-x-auto md:gap-8">
           {items.map((product, index) => (
             <FeaturedCard
               key={product.id}
               product={product}
               fullProduct={liveProducts?.[index]}
-              layoutReverse={index === 1}
             />
           ))}
         </div>
