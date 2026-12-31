@@ -72,7 +72,7 @@ const Review = () => {
                 Community Verified · 120 Reports
               </p>
               <h1 className="font-heading text-[clamp(2rem,5vw,4rem)] font-light tracking-[-0.02em] text-foreground leading-[1.1]">
-                The Anniqcleo Archive
+                The D'aura Archive
               </h1>
             </motion.div>
           </div>

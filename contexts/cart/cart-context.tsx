@@ -16,8 +16,8 @@ import React, {
 } from "react";
 import { toast } from "sonner";
 
-const CART_STORAGE_KEY = "anniqcleo_cart";
-const CART_STORAGE_EVENT = "anniqcleo-cart-updated";
+const CART_STORAGE_KEY = "daura_cart";
+const CART_STORAGE_EVENT = "daura-cart-updated";
 
 export type LocalCartProduct = Pick<
   Product,
@@ -61,10 +61,8 @@ let cachedCartItems: LocalCartItem[] = EMPTY_CART_ITEMS;
 
 const isBrowser = () => typeof window !== "undefined";
 
-const getCartItemKey = (
-  productId: string,
-  productVariantId?: string | null,
-) => `${productId}:${productVariantId ?? ""}`;
+const getCartItemKey = (productId: string, productVariantId?: string | null) =>
+  `${productId}:${productVariantId ?? ""}`;
 
 const sanitizeCartItem = (item: LocalCartItem): LocalCartItem => ({
   ...item,
@@ -238,7 +236,8 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       if (!existingItem) return [...currentItems, localItem];
 
       return currentItems.map((item) =>
-        getCartItemKey(item.product_id, item.product_variant_id) === localItemKey
+        getCartItemKey(item.product_id, item.product_variant_id) ===
+        localItemKey
           ? {
               ...localItem,
               quantity: existingItem.quantity,
@@ -320,7 +319,10 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
       });
 
       currentItems.forEach((item) => {
-        const itemKey = getCartItemKey(item.product_id, item.product_variant_id);
+        const itemKey = getCartItemKey(
+          item.product_id,
+          item.product_variant_id,
+        );
         const serverItem = mergedItemsByKey.get(itemKey);
         mergedItemsByKey.set(itemKey, {
           ...(serverItem ?? item),

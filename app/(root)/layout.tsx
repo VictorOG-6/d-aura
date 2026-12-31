@@ -1,5 +1,6 @@
 import Footer from "@/components/layout/footer";
 import Navbar from "@/components/layout/navbar";
+import MediaPlayer from "@/components/shared/media-player";
 import { Suspense } from "react";
 
 export default function RootLayout({
@@ -14,6 +15,7 @@ export default function RootLayout({
       </Suspense>
       <div className="flex-1">{children}</div>
       <Footer />
+      <MediaPlayer />
     </div>
   );
 }
